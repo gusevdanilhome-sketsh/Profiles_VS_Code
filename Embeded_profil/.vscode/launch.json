@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(gdb) Запуск из build", // Название конфигурации
+            "type": "cppdbg",
+            "request": "launch",
+            // Путь к вашему исполняемому файлу – замените на актуальное имя!
+            // Можно использовать переменную ${command:cmake.launchTargetPath}, если CMake Tools активен.
+            "program": "${workspaceFolder}/build/your_executable.exe", // Указать имя файла сборки
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false, // Внешняя консоль (true – отдельное окно)
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\msys64\\mingw64\\bin\\gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Включить pretty-printing для удобного отображения STL",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "CMake Build", // Перед запуском отладки выполнять сборку
+            "logging": {
+                "exceptions": true          // Логировать исключения (удобно при отладке)
+            },
+            // Этот блок автоматически подхватывает исполняемый файл от CMake Tools:
+            // "program": "${command:cmake.launchTargetPath}",
+            // "cwd": "${command:cmake.buildDirectory}"
+        }
+    ]
+}

@@ -1,0 +1,346 @@
+{
+    // ====================================================================
+    //  ТЕМЫ И ОФОРМЛЕНИЕ
+    // ====================================================================
+    "workbench.iconTheme": "gruvbox-material-icon-theme",
+    "workbench.colorTheme": "Material Night Eighties",
+    "material-icon-theme.activeIconPack": "angular_ngrx",
+    "material-icon-theme.hidesExplorerArrows": true,
+    "material-icon-theme.showWelcomeMessage": false,
+    "material-icon-theme.showReloadMessage": false,
+    "workbench.colorCustomizations": {
+        // Фон строки с ошибкой — более прозрачный, чтобы не перебивать тему
+        "errorLens.errorBackground": "#e4545422",
+        "errorLens.errorForeground": "#ff8080",
+        "errorLens.warningBackground": "#ff942f22",
+        "errorLens.warningForeground": "#ffb870",
+        // Если вдруг понадобятся info/hint:
+        "errorLens.infoBackground": "#00b7e422",
+        "errorLens.infoForeground": "#80d8ff",
+        "errorLens.hintBackground": "#17a2a222",
+        "errorLens.hintForeground": "#80c080"
+    },
+
+    // ====================================================================
+    //  ОБЩИЕ НАСТРОЙКИ РЕДАКТОРА
+    // ====================================================================
+    // --- Курсор ---
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.cursorBlinking": "expand",
+    "editor.cursorStyle": "line",
+    "editor.cursorWidth": 0,
+
+    // --- Шрифт ---
+    "editor.fontFamily": "Consolas",
+    "editor.fontSize": 16,
+    "editor.fontWeight": "normal",
+
+    // --- Поведение ---
+    "editor.overviewRulerBorder": true,
+    "editor.showFoldingControls": "mouseover",
+    "editor.foldingStrategy": "indentation",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.renderWhitespace": "none",
+    "editor.quickSuggestionsDelay": 0,
+    "explorer.confirmDelete": false,
+
+    // --- Автосохранение ---
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+
+    // --- Прочее ---
+
+    // ====================================================================
+    //  C/C++ ИНСТРУМЕНТЫ ОТ MICROSOFT
+    // ====================================================================
+    // IntelliSense
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.autocompleteAddParentheses": true,
+    "C_Cpp.files.exclude": {
+        // при необходимости скрыть папки из обзора
+    },
+
+    // ====================================================================
+    //  CMAKE-ИНСТРУМЕНТЫ
+    // ====================================================================
+    // Генератор сборки (если используете MSYS2 MinGW)
+    "cmake.generator": "MinGW Makefiles",
+
+    // Автоматически создавать compile_commands.json —
+    // это жизненно необходимо для clang-tidy!
+    "cmake.configureSettings": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true
+    },
+
+    // Папка сборки по умолчанию (здесь появится compile_commands.json)
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+
+    // ====================================================================
+    //  CLANG-ИНСТРУМЕНТЫ
+    // ====================================================================
+    // --- Clang-Format (xaver.clang-format) ---
+    "clang-format.executable": "C:\\msys64\\mingw64\\bin\\clang-format.exe",
+
+    // --- Clang-Tidy (cs128.clang-tidy) ---
+    // Явный путь к исполняемому файлу (если он не в PATH)
+    "clang-tidy.executable": "C:\\msys64\\mingw64\\bin\\clang-tidy.exe",
+
+    // Папка сборки, где лежит compile_commands.json
+    "clang-tidy.buildPath": "${workspaceFolder}/build",
+
+    // Проверки, которые будут выполняться (оставляем только нужную)
+    "clang-tidy.checks": [
+        "readability-braces-around-statements",
+        "readability-isolate-declaration"
+    ],
+
+    // Автоматически исправлять код при сохранении
+    "clang-tidy.fixOnSave": true,
+
+    // Если compile_commands.json отсутствует, указываем флаги компиляции вручную
+    // (эти параметры используются только при отсутствии compile_commands.json)
+    "clang-tidy.compilerArgs": [
+        "-std=c11",        // смените на c++17 или другой при необходимости
+        "-I./include"      // путь к вашим заголовкам
+    ],
+
+    // ====================================================================
+    //  НАСТРОЙКИ ДЛЯ ОТДЕЛЬНЫХ ЯЗЫКОВ
+    // ====================================================================
+    "[cpp]": {
+        "editor.defaultFormatter": "xaver.clang-format",
+        "editor.formatOnSave": true
+    },
+    "[c]": {
+        "editor.defaultFormatter": "xaver.clang-format",
+        "editor.formatOnSave": true
+    },
+
+    // ====================================================================
+    //  ERROR LENS (usernamehw.errorlens)
+    // ====================================================================
+    // --- Основные ---
+    // Показывать сообщения прямо в коде
+    "errorLens.enabled": true,
+
+    // Какие уровни проблем отображать
+    "errorLens.enabledDiagnosticLevels": [
+        "error",
+        "warning"
+    ],
+
+    // --- Внешний вид inline-сообщений ---
+    // Шрифт сообщения (можно оставить пустым, унаследует от редактора)
+    "errorLens.fontFamily": "",
+    // Размер шрифта сообщения (отрицательное значение — относительно редактора)
+    "errorLens.fontSize": "-1px",
+    // Отступ от последнего слова на строке до сообщения
+    "errorLens.margin": "2ch",
+    // Фоновый режим: "line" — подсвечивать всю строку, "message" — только сообщение
+    "errorLens.messageBackgroundMode": "line",
+    // Убираем переносы строк в сообщениях (заменяем на пробел)
+    "errorLens.removeLinebreaks": true,
+
+    // --- Отображение в Status Bar ---
+    // Иконки в статус-баре для быстрого взгляда на количество проблем
+    "errorLens.statusBarIconsEnabled": true,
+    // Показывать сообщение в статус-баре при наведении/активной строке
+    "errorLens.statusBarMessageEnabled": true,
+    // Тип сообщения: "activeLine" — показывать проблему на текущей строке
+    "errorLens.statusBarMessageType": "activeLine",
+
+    // --- Gutter (полоса слева) ---
+    // Включить значки в gutter (напротив строк с ошибками)
+    "errorLens.gutterIconsEnabled": true,
+    // Использовать стандартный набор значков (можно заменить на emoji, shapes...)
+    "errorLens.gutterIconSet": "default",
+
+    // --- Поведение ---
+    // Мгновенное обновление при изменениях
+    "errorLens.delay": 0,
+    // Следовать за курсором? Оставим "allLines", чтобы видеть все проблемы
+    "errorLens.followCursor": "allLines",
+
+    // ====================================================================
+    //  DOXYGEN DOCUMENTATION GENERATOR (cschlosser.doxdocgen)
+    // ====================================================================
+    // --- Использовать данные Git для автора и e-mail (если они настроены) ---
+    "doxdocgen.generic.useGitUserName": true,
+    "doxdocgen.generic.useGitUserEmail": true,
+
+    // На случай, если Git не настроен — fallback-значения
+    "doxdocgen.generic.authorName": "Ваше Имя",
+    "doxdocgen.generic.authorEmail": "your@email.com",
+
+    // --- Внешний вид Doxygen-комментариев ---
+    // Первая строка (оставляем пустую, чтобы не дублировалась перед /**)
+    "doxdocgen.c.firstLine": "/**",
+    // Последняя строка
+    "doxdocgen.c.lastLine": " */",
+    // Префикс каждой строки внутри комментария
+    "doxdocgen.c.commentPrefix": " * ",
+    // Триггер: когда вводим /** и нажимаем Enter
+    "doxdocgen.c.triggerSequence": "/**",
+
+    // --- Умные подсказки (Smart Text) ---
+    "doxdocgen.generic.generateSmartText": true,
+    // Разбивать CamelCase и under_score в имени функции на слова
+    "doxdocgen.generic.splitCasingSmartText": true,
+    // Возвращаемое значение для bool выводить как @retval true / @retval false
+    "doxdocgen.generic.boolReturnsTrueFalse": true,
+    // Показывать тип возвращаемого значения в @return
+    "doxdocgen.generic.includeTypeAtReturn": true,
+    // Количество строк поиска объявления функции (по умолчанию норм)
+    "doxdocgen.generic.linesToGet": 20,
+
+    // --- Шаблоны для отдельных элементов ---
+    "doxdocgen.generic.briefTemplate": "@brief {text}",
+    "doxdocgen.generic.paramTemplate": "@param {param} ",
+    "doxdocgen.generic.returnTemplate": "@return {type} ",
+    "doxdocgen.cpp.tparamTemplate": "@tparam {param} ",
+
+    // --- C++ специфичные умные фразы ---
+    "doxdocgen.cpp.ctorText": "Создать объект {name}",
+    "doxdocgen.cpp.dtorText": "Уничтожить объект {name}",
+    "doxdocgen.c.factoryMethodText": "Создать объект {name}",
+    "doxdocgen.c.getterText": "Получить {name}",
+    "doxdocgen.c.setterText": "Задать {name}",
+
+    // --- Файловый комментарий (в начале файла) ---
+    "doxdocgen.file.fileOrder": [
+        "file",
+        "author",
+        "brief",
+        "version",
+        "date",
+        "empty",
+        "copyright",
+        "empty",
+        "custom"
+    ],
+    "doxdocgen.file.fileTemplate": "@file {name}",
+    "doxdocgen.file.versionTag": "@version 0.1",
+    "doxdocgen.generic.dateFormat": "YYYY-MM-DD",
+    "doxdocgen.generic.dateTemplate": "@date {date}",
+    "doxdocgen.generic.authorTag": "@author {author} ({email})",
+    "doxdocgen.file.copyrightTag": [
+        "@copyright Copyright (c) {year}"
+    ],
+
+    // --- Порядок тегов внутри комментария функции/метода ---
+    "doxdocgen.generic.order": [
+        "brief",
+        "empty",
+        "tparam",
+        "param",
+        "return",
+        "custom",
+        "version",
+        "author",
+        "date",
+        "copyright"
+    ],
+
+    // --- Дополнительно ---
+    // Показывать подсказки для Doxygen-команд (например, @brief, @param)
+    "doxdocgen.generic.commandSuggestion": true,
+    // Добавлять префикс \\ для команд (не обязательно, но повышает читаемость)
+    "doxdocgen.generic.commandSuggestionAddPrefix": false,
+
+    // ====================================================================
+    //  TODO TREE (Gruntfuggly.todo-tree)
+    // ====================================================================
+    // --- Основные теги, которые будут подсвечиваться ---
+    "todo-tree.general.tags": [
+        "TODO",
+        "FIXME",
+        "BUG",
+        "HACK",
+        "XXX",
+        "NOTE",
+        "OPTIMIZE",
+        "REVIEW"
+    ],
+
+    // --- Отображение в статус-баре: общее количество и значки по тегам ---
+    "todo-tree.general.statusBar": "tags",
+    // При клике на статус-бар — показать дерево
+    "todo-tree.general.statusBarClickBehaviour": "reveal",
+    // Показывать значки тегов вместо текста в статус-баре (компактнее)
+    "todo-tree.general.showIconsInsteadOfTagsInStatusBar": true,
+    // Показывать бейдж с количеством задач на иконке Activity Bar
+    "todo-tree.general.showActivityBarBadge": true,
+
+    // --- Простое и красивое выделение цветом (можно заменить на customHighlight) ---
+    // Включаем готовую цветовую схему — теги раскрашиваются по порядку
+    "todo-tree.highlights.useColourScheme": true,
+    // Цвета фона для тегов (последовательно для каждого тега)
+    "todo-tree.highlights.backgroundColourScheme": [
+        "#e06c75", // TODO - красный
+        "#d19a66", // FIXME - оранжевый
+        "#e5c07b", // BUG - жёлтый
+        "#98c379", // HACK - зелёный
+        "#56b6c2", // XXX - бирюзовый
+        "#61afef", // NOTE - синий
+        "#c678dd", // OPTIMIZE - фиолетовый
+        "#abb2bf"  // REVIEW - серый
+    ],
+    // Цвета текста (подбираем контрастные к фону)
+    "todo-tree.highlights.foregroundColourScheme": [
+        "#ffffff",
+        "#000000",
+        "#000000",
+        "#000000",
+        "#000000",
+        "#000000",
+        "#ffffff",
+        "#000000"
+    ],
+    // Тип подсветки: строка целиком (удобно видеть весь комментарий)
+    "todo-tree.highlights.defaultHighlight": {
+        "type": "line"
+    },
+
+    // --- Иконки в дереве (можно использовать codicons или octicons) ---
+    "todo-tree.tree.showIconsInsteadOfTagsInTree": true,
+    // Стандартные иконки для тегов (codicons)
+    "todo-tree.highlights.customHighlight": {
+        "TODO": { "icon": "checklist", "iconColour": "#e06c75" },
+        "FIXME": { "icon": "flame", "iconColour": "#d19a66" },
+        "BUG": { "icon": "bug", "iconColour": "#e5c07b" },
+        "HACK": { "icon": "tools", "iconColour": "#98c379" },
+        "XXX": { "icon": "alert", "iconColour": "#56b6c2" },
+        "NOTE": { "icon": "note", "iconColour": "#61afef" },
+        "OPTIMIZE": { "icon": "rocket", "iconColour": "#c678dd" },
+        "REVIEW": { "icon": "eye", "iconColour": "#abb2bf" }
+    },
+
+    // --- Где искать и что исключать ---
+    "todo-tree.filtering.excludeGlobs": [
+        "**/node_modules/**",
+        "**/build/**",
+        "**/.git/**",
+        "**/dist/**",
+        "**/out/**"
+    ],
+    // Сканировать всё рабочее пространство
+    "todo-tree.tree.scanMode": "workspace",
+
+    // --- Поведение дерева ---
+    // Не скрывать панель, если ничего не найдено
+    "todo-tree.tree.hideTreeWhenEmpty": false,
+    // Группировка по тегам (удобно видеть все TODO вместе, все FIXME вместе и т.д.)
+    "todo-tree.tree.grouped": true,
+    // Показывать кнопки в заголовке: стиль просмотра, группировка, фильтр, обновление, экспорт
+    "todo-tree.tree.buttons.viewStyle": true,
+    "todo-tree.tree.buttons.groupByTag": true,
+    "todo-tree.tree.buttons.filter": true,
+    "todo-tree.tree.buttons.refresh": true,
+    "todo-tree.tree.buttons.export": true,
+    // Формат подписи элемента: тег и текст после него
+    "todo-tree.tree.labelFormat": "${tag} ${after}",
+    // Всплывающая подсказка: файл и строка
+    "todo-tree.tree.tooltipFormat": "${filepath}, ${line}",
+    // При клике на элементе переходить к началу строки
+    "todo-tree.general.revealBehaviour": "start of line"
+}

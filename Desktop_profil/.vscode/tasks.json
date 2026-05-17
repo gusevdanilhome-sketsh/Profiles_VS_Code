@@ -1,0 +1,20 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake Build", // Отображаемое имя задачи
+            "type": "shell",
+            "command": "cmake",      // Вызов cmake
+            "args": [
+                "--build",
+                "${workspaceFolder}/build" // Папка сборки, которую вы указали в settings.json
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true    // Задача по умолчанию для Ctrl+Shift+B
+            },
+            "problemMatcher": "$gcc", // Для разбора ошибок компиляции
+            "detail": "Сборка проекта с помощью CMake (Debug или Release)"
+        }
+    ]
+}
